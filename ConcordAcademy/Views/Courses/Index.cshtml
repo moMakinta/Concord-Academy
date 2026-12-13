@@ -1,0 +1,134 @@
+@model IEnumerable<ConcordAcademy.Models.Qualification>
+@{
+    ViewBag.Title = "Qualifications";
+    var qcto = Model.Where(q => q.AwardingBody == ConcordAcademy.Models.AwardingBody.QCTO).ToList();
+    var highfield = Model.Where(q => q.AwardingBody == ConcordAcademy.Models.AwardingBody.Highfield).ToList();
+}
+
+<section class="page" id="p-courses" aria-labelledby="h-courses">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Accredited qualifications</p>
+      <h1 id="h-courses">Sixteen qualifications, two awarding bodies.</h1>
+      <p class="lede">Six South African occupational certificates accredited by the QCTO, and ten internationally awarded Highfield qualifications. Enrol locally, work locally, work globally.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">QCTO accredited &middot; South African NQF</p>
+        <h2>Occupational certificates, NQF levels 2 to 5.</h2>
+        <p class="lede">Every certificate below is registered with the South African Qualifications Authority and built from knowledge, practical skill and work experience modules. Open a record to see its full curriculum.</p>
+      </div>
+      <div class="records">
+        @foreach (var q in qcto)
+        {
+            var k = q.KnowledgeCredits ?? 0;
+            var p = q.PracticalCredits ?? 0;
+            var w = q.WorkExperienceCredits ?? 0;
+            var tot = k + p + w;
+            Func<int, string> pct = v => tot == 0 ? "0%" : (100.0 * v / tot).ToString("0.00") + "%";
+
+            <details class="record">
+                <summary>
+                    <div class="rec-top">
+                        <span class="rec-kind">Occupational Certificate</span>
+                        <h2 class="rec-title">@q.Title.Replace("Intermediate Occupational Certificate: ", "").Replace("Occupational Certificate: ", "")</h2>
+                        <span class="rec-toggle"><span class="lbl-o">Curriculum</span><span class="lbl-c">Close</span></span>
+                    </div>
+                    <div class="chips">
+                        <span class="chip"><span>NQF</span><b>@q.QualificationLevel.Replace("NQF ", "")</b></span>
+                        @if (!string.IsNullOrEmpty(q.SaqaId))
+                        {
+                            <span class="chip"><span>SAQA ID</span><b>@q.SaqaId</b></span>
+                        }
+                        <span class="chip"><span>Credits</span><b>@tot</b></span>
+                        <span class="chip"><span>Duration</span><b>@q.DurationMonths months</b></span>
+                    </div>
+                    @if (tot > 0)
+                    {
+                        <div class="credbar">
+                            <div class="track" role="img" aria-label="Credit split: @k knowledge, @p practical, @w work experience, of @tot credits">
+                                <span class="seg k" style="width:@pct(k)"></span>
+                                <span class="seg p" style="width:@pct(p)"></span>
+                                <span class="seg w" style="width:@pct(w)"></span>
+                            </div>
+                            <div class="key">
+                                <span><i style="background:var(--cred-k)"></i>Knowledge <b>@k</b></span>
+                                <span><i style="background:var(--cred-p)"></i>Practical <b>@p</b></span>
+                                <span><i style="background:var(--cred-w)"></i>Work experience <b>@w</b></span>
+                            </div>
+                        </div>
+                    }
+                </summary>
+                <div class="rec-body">
+                    <p class="rec-note">@q.Summary</p>
+                    @if (q.Modules.Any())
+                    {
+                        foreach (var module in q.Modules.OrderBy(m => m.Order))
+                        {
+                            <div class="mod-group">
+                                <div class="mod-head"><h3>@module.Title</h3><span class="tot">@module.ModuleType</span></div>
+                                <div class="tbl-scroll">
+                                    <table class="mods">
+                                        <thead><tr><th>Lesson</th><th>Content</th><th class="n">Minutes</th></tr></thead>
+                                        <tbody>
+                                            @foreach (var lesson in module.Lessons.OrderBy(l => l.Order))
+                                            {
+                                                <tr><td>@lesson.Order</td><td class="t">@lesson.Title</td><td class="n">@lesson.DurationMinutes</td></tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="rec-note">Full lesson-by-lesson curriculum for this qualification is being added to the portal.</p>
+                    }
+                </div>
+            </details>
+        }
+      </div>
+      <p class="rec-note mono" style="margin-top:28px;font-size:.78rem;color:var(--ink-3)">Module codes, NQF levels and credit values as registered with SAQA. Curriculum detail is subject to QCTO qualification updates.</p>
+    </div>
+  </div>
+
+  <div class="band band-tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Highfield International</p>
+        <h2>Internationally awarded qualifications.</h2>
+        <p class="lede">The academy is also accredited with Highfield International, so students can add qualifications that employers recognise outside South Africa &mdash; food safety and HACCP among them, which travel particularly well.</p>
+      </div>
+
+      <ol class="quallist">
+        @foreach (var q in highfield)
+        {
+            <li><span class="lvl">@q.QualificationLevel.Replace("Highfield ", "")</span><span class="nm">@q.Title</span></li>
+        }
+      </ol>
+
+      <div class="callout" style="margin-top:32px">
+        <h4>Two level systems, not one</h4>
+        <p>Highfield levels are set on the international framework of the awarding body and are <strong>not</strong> the same as South African NQF levels. Ask us and we will explain which combination suits the career you want.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band band-forest">
+    <div class="wrap cta">
+      <div>
+        <p class="eyebrow">Not sure which to choose?</p>
+        <h2 style="margin-top:14px">Start where your Grade 9 takes you.</h2>
+        <p class="lede" style="margin-top:16px">Food Handler takes six months and asks the least of you on entry. Chef is a three-year, 558-credit qualification at NQF level 5. Ask us and we will map a route.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+        <a class="btn btn-signal" href="mailto:info@concordacademy.co.za?subject=Course%20enquiry">Email an enquiry</a>
+        <a class="btn btn-light" href="@Url.Action("Admissions", "Site")">Admission requirements</a>
+      </div>
+    </div>
+  </div>
+</section>

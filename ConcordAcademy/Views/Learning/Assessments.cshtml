@@ -1,0 +1,49 @@
+@model IEnumerable<ConcordAcademy.Models.Assessment>
+@{
+    ViewBag.Title = "Assessments";
+    var mySubmissions = (System.Collections.Generic.Dictionary<int, ConcordAcademy.Models.Submission>)ViewBag.MySubmissions;
+}
+
+<div class="ca-section-title">MY LEARNING</div>
+<h1 style="color:var(--forest);">Assessments</h1>
+
+@if (!Model.Any())
+{
+    <div class="ca-card">
+        <p class="ca-muted">No assessments have been published for your qualifications yet.</p>
+    </div>
+}
+
+@foreach (var a in Model)
+{
+    ConcordAcademy.Models.Submission submission;
+    mySubmissions.TryGetValue(a.Id, out submission);
+
+    <div class="ca-list-row">
+        <div>
+            <strong>@a.Title</strong>
+            <div class="ca-muted">
+                @a.CourseModule.Qualification.Title &middot; @a.CourseModule.Title &middot; @a.AssessmentType
+                @if (a.DueDate.HasValue)
+                {
+                    @:&middot; due @a.DueDate.Value.ToString("d MMM yyyy")
+                }
+            </div>
+        </div>
+        <div style="text-align:right;">
+            @if (submission == null)
+            {
+                <span class="ca-badge">Not submitted</span>
+            }
+            else if (submission.Status == ConcordAcademy.Models.SubmissionStatus.Graded)
+            {
+                <span class="ca-badge ca-badge-active">@submission.Score / @a.MaxScore</span>
+            }
+            else
+            {
+                <span class="ca-badge ca-badge-scheduled">Submitted, awaiting grade</span>
+            }
+            <div><a href="@Url.Action("Assessment", new { id = a.Id })">Open &rarr;</a></div>
+        </div>
+    </div>
+}

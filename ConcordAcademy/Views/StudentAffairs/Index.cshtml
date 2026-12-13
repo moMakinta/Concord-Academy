@@ -1,0 +1,35 @@
+@model IEnumerable<ConcordAcademy.Models.ApplicationUser>
+@{
+    ViewBag.Title = "Student Affairs";
+}
+
+<div class="ca-section-title">STUDENT AFFAIRS</div>
+<h1 style="color:var(--forest);">Students</h1>
+
+<div class="row" style="margin-bottom:20px;">
+    <div class="col-md-6">
+        @using (Html.BeginForm("Index", "StudentAffairs", FormMethod.Get))
+        {
+            <div class="input-group">
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control" style="max-width:none;" placeholder="Search by name or student number" />
+                <button type="submit" class="btn btn-outline-forest">Search</button>
+            </div>
+        }
+    </div>
+    <div class="col-md-6 text-md-end">
+        <a href="@Url.Action("CreateStudent")" class="btn btn-signal">+ Add student</a>
+    </div>
+</div>
+
+@foreach (var s in Model)
+{
+    <div class="ca-list-row">
+        <div>
+            <strong>@s.FullName</strong>
+            <div class="ca-muted">@s.StudentNumber &middot; @s.Cohort &middot; @s.Email</div>
+        </div>
+        <div>
+            <a href="@Url.Action("StudentDetail", new { id = s.Id })" class="btn btn-outline-forest btn-sm">View</a>
+        </div>
+    </div>
+}

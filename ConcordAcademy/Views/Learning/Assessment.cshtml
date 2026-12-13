@@ -1,0 +1,70 @@
+@model ConcordAcademy.Models.SubmissionCreateViewModel
+@{
+    var assessment = (ConcordAcademy.Models.Assessment)ViewBag.Assessment;
+    var submission = (ConcordAcademy.Models.Submission)ViewBag.Submission;
+    ViewBag.Title = assessment.Title;
+}
+
+<p><a href="@Url.Action("Assessments")">&larr; Assessments</a></p>
+
+<span class="ca-badge">@assessment.AssessmentType</span>
+<h1 style="color:var(--forest); margin-top:8px;">@assessment.Title</h1>
+<p class="ca-muted">
+    @assessment.CourseModule.Qualification.Title &middot; @assessment.CourseModule.Title
+    @if (assessment.DueDate.HasValue)
+    {
+        @:&middot; due @assessment.DueDate.Value.ToString("d MMMM yyyy")
+    }
+    &middot; out of @assessment.MaxScore
+</p>
+
+<div class="ca-card">
+    <h4>Instructions</h4>
+    <p>@assessment.Instructions</p>
+</div>
+
+@if (submission != null && submission.Status == ConcordAcademy.Models.SubmissionStatus.Graded)
+{
+    <div class="ca-card" style="background:var(--brass-wash); border-color:var(--brass-2);">
+        <h4>Grade: @submission.Score / @assessment.MaxScore</h4>
+        @if (!string.IsNullOrEmpty(submission.Feedback))
+        {
+            <p>@submission.Feedback</p>
+        }
+        <p class="ca-muted">Graded @submission.GradedOn.Value.ToString("d MMM yyyy")</p>
+    </div>
+}
+else if (submission != null)
+{
+    <div class="ca-card">
+        <span class="ca-badge ca-badge-scheduled">Submitted @submission.SubmittedOn.ToString("d MMM yyyy")</span>
+        <p class="ca-muted">Awaiting a grade. You can still resubmit below if you want to change your answer.</p>
+    </div>
+}
+
+<div class="ca-card" style="max-width:640px;">
+    <h4>@(submission == null ? "Submit your work" : "Resubmit")</h4>
+
+    @using (Html.BeginForm("Submit", "Learning", new { assessmentId = assessment.Id }, FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.TextResponse)
+            @Html.TextAreaFor(m => m.TextResponse, new { @class = "form-control", style = "max-width:none;", rows = 6 })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Attachment)
+            <input type="file" name="Attachment" class="form-control" style="max-width:none;" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+            @Html.ValidationMessageFor(m => m.Attachment, "", new { @class = "text-danger" })
+        </div>
+
+        if (submission != null && !string.IsNullOrEmpty(submission.FilePath))
+        {
+            <p class="ca-muted">Current file: <a href="@Url.Content(submission.FilePath)" target="_blank" rel="noopener">view attachment</a></p>
+        }
+
+        <button type="submit" class="btn btn-signal">@(submission == null ? "Submit" : "Resubmit")</button>
+    }
+</div>

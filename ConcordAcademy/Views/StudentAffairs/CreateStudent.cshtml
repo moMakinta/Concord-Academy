@@ -1,0 +1,46 @@
+@model ConcordAcademy.Models.CreateStudentViewModel
+@{
+    ViewBag.Title = "Add student";
+}
+
+<p><a href="@Url.Action("Index")">&larr; Students</a></p>
+
+<div class="ca-card" style="max-width:560px;">
+    <h2 style="color:var(--forest);">Add a student</h2>
+    <p class="ca-muted">Creates the student's portal account. Share the temporary password with them directly -
+        it isn't emailed automatically.</p>
+
+    @using (Html.BeginForm("CreateStudent", "StudentAffairs", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.FullName)
+            @Html.TextBoxFor(m => m.FullName, new { @class = "form-control", style = "max-width:none;" })
+            @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Email)
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", style = "max-width:none;" })
+            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.StudentNumber)
+            @Html.TextBoxFor(m => m.StudentNumber, new { @class = "form-control", style = "max-width:none;" })
+            @Html.ValidationMessageFor(m => m.StudentNumber, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cohort)
+            @Html.TextBoxFor(m => m.Cohort, new { @class = "form-control", style = "max-width:none;", placeholder = "e.g. January 2027" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.TemporaryPassword)
+            @Html.PasswordFor(m => m.TemporaryPassword, new { @class = "form-control", style = "max-width:none;" })
+            @Html.ValidationMessageFor(m => m.TemporaryPassword, "", new { @class = "text-danger" })
+            <small class="ca-muted">At least 8 characters, with an uppercase letter, a lowercase letter and a digit.</small>
+        </div>
+
+        <button type="submit" class="btn btn-signal">Create account</button>
+    }
+</div>

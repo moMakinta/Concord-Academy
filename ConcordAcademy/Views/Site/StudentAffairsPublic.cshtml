@@ -1,0 +1,44 @@
+@{
+    ViewBag.Title = "Student Affairs";
+}
+
+<section class="page" id="p-student-life" aria-labelledby="h-sl">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Student Affairs</p>
+      <h1 id="h-sl">A welcome message from the Academic Principal.</h1>
+      <p class="lede">The door is wide open. We are waiting to hear from you.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap split">
+      <div class="prose">
+        <p>We would like to take this opportunity to welcome you to the Concord Hospitality Academy Student Affairs page, and to convey our gratitude for allowing us to have a personal, social, academic and career impact on you through our educational system. <strong>We are here for you.</strong> We consider that it may be your first time knocking at our door; as a hospitality academy, the door is wide open, and we are waiting to hear from you.</p>
+        <p>The academy offers various activities that make learning not only fun but rewarding academically, skill-wise and industry-ready. We are confident that by engaging in these activities, your academy will be a better place to spend your youth days learning &mdash; and to allow us to turn you into a professional.</p>
+        <p>The academy was formed on the foundation of introducing, transferring and producing graduates who are equipped with hospitality services and culinary arts skills, knowledge and experience that is recognised locally and abroad. It is rooted in educating the public about the ways of the hospitality industry and making it easier for them to reach their dreams of being part of it. <strong>Allow us to make your dream come true.</strong></p>
+        <p>The academy is on a quest for innovative minds, hearts and souls that truly love serving the public and helping our communities grow &mdash; through proper training, the transfer of skills, qualifications that open closed doors, and an education system that works. We are a hospitality academy, and hospitality etiquette must become our culture, engraved on our hearts.</p>
+        <p>South Africa has a great deal of hospitality services, culinary arts and pastry talent &mdash; on the streets, at home, in high schools and in orphanages &mdash; and the inability to access training providers who have their best interests at heart remains a real barrier. Our country does not only need culinary arts study opportunities; it needs hospitality services training too.</p>
+        <p>On behalf of the academy management and our colleagues, I am pleased to welcome you to an academy that serves the public with integrity, honesty, passion, transparency and professionalism. I hope your stay with us will appeal to your better nature.</p>
+        <p style="color:var(--ink);font-size:1.1rem;font-style:italic;font-weight:500">&mdash; The Academic Principal, Concord Hospitality Academy</p>
+      </div>
+      <div>
+        <figure class="figure figure-tall" style="margin-bottom:24px">
+          <img src="~/Content/images/kitchen.jpg" alt="A chef preparing a live station in the academy kitchen" />
+        </figure>
+        <div class="callout">
+          <h4>Life on campus</h4>
+          <p>Student accommodation is available on the Settlers campus. Trading hours are 08:00&ndash;16:00, Monday to Friday.</p>
+        </div>
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <div class="callout" style="margin-top:18px;">
+                <h4>Already a student?</h4>
+                <p>Sign in to the student portal to access your course content, assessments and portfolio.</p>
+                <a href="@Url.Action("Login", "Account")" class="btn btn-primary" style="margin-top:10px;">Sign in</a>
+            </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

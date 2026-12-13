@@ -1,0 +1,26 @@
+@model IEnumerable<ConcordAcademy.Models.Application>
+@{
+    ViewBag.Title = "Applications";
+}
+
+<div class="ca-section-title">STUDENT AFFAIRS</div>
+<h1 style="color:var(--forest);">Applications</h1>
+
+@if (!Model.Any())
+{
+    <p class="ca-muted">No applications submitted yet.</p>
+}
+
+@foreach (var a in Model)
+{
+    <div class="ca-list-row">
+        <div>
+            <strong>@a.FullNames @a.Surname</strong>
+            <div class="ca-muted">@a.QualificationChoice &middot; @a.EnrolFor @a.EnrolmentYear &middot; submitted @a.SubmittedOn.ToString("d MMM yyyy")</div>
+        </div>
+        <div style="text-align:right;">
+            <span class="ca-badge @(a.Status == ConcordAcademy.Models.ApplicationStatus.Accepted ? "ca-badge-active" : a.Status == ConcordAcademy.Models.ApplicationStatus.Rejected ? "ca-badge-withdrawn" : "ca-badge-scheduled")">@a.Status</span>
+            <div><a href="@Url.Action("Review", new { id = a.Id })" class="btn btn-outline-forest btn-sm">Review</a></div>
+        </div>
+    </div>
+}

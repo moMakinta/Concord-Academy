@@ -1,0 +1,143 @@
+@model ConcordAcademy.Models.ApplicationUser
+@{
+    ViewBag.Title = Model.FullName;
+    var enrollments = (System.Collections.Generic.List<ConcordAcademy.Models.Enrollment>)ViewBag.Enrollments;
+    var portfolio = (System.Collections.Generic.List<ConcordAcademy.Models.PortfolioItem>)ViewBag.Portfolio;
+    var placements = (System.Collections.Generic.List<ConcordAcademy.Models.PlacementRecord>)ViewBag.Placements;
+    var qualifications = (System.Collections.Generic.List<ConcordAcademy.Models.Qualification>)ViewBag.Qualifications;
+}
+
+<p><a href="@Url.Action("Index")">&larr; Students</a></p>
+
+<div class="ca-section-title">STUDENT AFFAIRS</div>
+<h1 style="color:var(--forest);">@Model.FullName</h1>
+<p class="ca-muted">@Model.StudentNumber &middot; @Model.Cohort &middot; @Model.Email</p>
+
+@if (!string.IsNullOrEmpty(Model.StudentNumber))
+{
+    <p><a href="@Url.Action("Public", "Portfolio", new { studentNumber = Model.StudentNumber })">View public portfolio &rarr;</a></p>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="ca-card">
+            <h3 style="color:var(--forest);">Enrolments</h3>
+            @foreach (var e in enrollments)
+            {
+                <div class="ca-list-row">
+                    <div>
+                        <strong>@e.Qualification.Title</strong>
+                        <div class="ca-muted">@e.EnrolledOn.ToString("MMM yyyy")</div>
+                    </div>
+                    <span class="ca-badge ca-badge-@e.Status.ToString().ToLower()">@e.Status</span>
+                </div>
+            }
+
+            <h4 style="margin-top:18px;">Enrol in a qualification</h4>
+            @using (Html.BeginForm("Enroll", "StudentAffairs", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="StudentId" value="@Model.Id" />
+                <div class="form-group">
+                    <select name="QualificationId" class="form-control" style="max-width:none;">
+                        @foreach (var q in qualifications)
+                        {
+                            <option value="@q.Id">@q.Title</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Expected completion</label>
+                    <input type="date" name="ExpectedCompletion" class="form-control" style="max-width:none;" />
+                </div>
+                <button type="submit" class="btn btn-signal btn-sm">Enrol</button>
+            }
+        </div>
+
+        <div class="ca-card">
+            <h3 style="color:var(--forest);">Record a placement</h3>
+            @using (Html.BeginForm("RecordPlacement", "StudentAffairs", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="StudentId" value="@Model.Id" />
+                <div class="form-group">
+                    <label>Employer</label>
+                    <input type="text" name="EmployerName" class="form-control" style="max-width:none;" required />
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="Location" class="form-control" style="max-width:none;" placeholder="Local — Limpopo / USA — J1 Internship / New Zealand" required />
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <input type="text" name="RoleTitle" class="form-control" style="max-width:none;" required />
+                </div>
+                <div class="form-group">
+                    <label>Start date</label>
+                    <input type="date" name="StartDate" class="form-control" style="max-width:none;" required />
+                </div>
+                <div class="form-group">
+                    <label>End date</label>
+                    <input type="date" name="EndDate" class="form-control" style="max-width:none;" />
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="Status" class="form-control" style="max-width:none;">
+                        @foreach (var status in System.Enum.GetNames(typeof(ConcordAcademy.Models.PlacementStatus)))
+                        {
+                            <option value="@status">@status</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Supervisor</label>
+                    <input type="text" name="Supervisor" class="form-control" style="max-width:none;" />
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea name="Notes" class="form-control" style="max-width:none;" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-signal btn-sm">Save placement</button>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="ca-card">
+            <h3 style="color:var(--forest);">Portfolio</h3>
+            @foreach (var item in portfolio)
+            {
+                <div class="ca-list-row">
+                    <div>
+                        <strong>@item.Title</strong>
+                        <div class="ca-muted">@item.Category @(item.IsPublic ? "" : "(private)")</div>
+                    </div>
+                </div>
+            }
+
+            <h4 style="margin-top:18px;">Issue a certificate / award</h4>
+            @using (Html.BeginForm("IssueCertificate", "StudentAffairs", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="StudentId" value="@Model.Id" />
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" name="Title" class="form-control" style="max-width:none;" required />
+                </div>
+                <div class="form-group">
+                    <label>Issuing organisation</label>
+                    <input type="text" name="IssuingOrganisation" class="form-control" style="max-width:none;" value="Concord Hospitality Academy" />
+                </div>
+                <div class="form-group">
+                    <label>Date achieved</label>
+                    <input type="date" name="DateAchieved" class="form-control" style="max-width:none;" />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="Description" class="form-control" style="max-width:none;" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-signal btn-sm">Issue</button>
+            }
+        </div>
+    </div>
+</div>

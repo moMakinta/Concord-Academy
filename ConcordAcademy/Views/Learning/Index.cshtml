@@ -1,0 +1,43 @@
+@model IEnumerable<ConcordAcademy.Models.Enrollment>
+@{
+    ViewBag.Title = "My Learning";
+}
+
+<div class="ca-section-title">MY LEARNING</div>
+<h1 style="color:var(--forest);">My Learning</h1>
+
+@if (!Model.Any())
+{
+    <div class="ca-card">
+        <p>You're not enrolled in anything yet. Student Affairs enrols you once your admission is confirmed.</p>
+    </div>
+}
+
+@foreach (var enrollment in Model)
+{
+    var totalLessons = enrollment.Qualification.Modules.Sum(m => m.Lessons.Count);
+    var doneLessons = enrollment.LessonProgresses.Count;
+    var pct = totalLessons == 0 ? 0 : (int)(100.0 * doneLessons / totalLessons);
+
+    <div class="ca-card">
+        <span class="ca-badge ca-badge-@enrollment.Status.ToString().ToLower()">@enrollment.Status</span>
+        <h3 style="margin-top:8px;">@enrollment.Qualification.Title</h3>
+        <p class="ca-muted">@enrollment.Qualification.QualificationLevel &middot; enrolled @enrollment.EnrolledOn.ToString("MMMM yyyy")</p>
+
+        <div class="ca-progress" style="margin:10px 0;"><span style="width:@(pct)%;"></span></div>
+        <p class="ca-muted">@doneLessons of @totalLessons lessons complete (@pct%)</p>
+
+        @foreach (var module in enrollment.Qualification.Modules.OrderBy(m => m.Order))
+        {
+            <div class="ca-list-row">
+                <div>
+                    <strong>@module.Order. @module.Title</strong>
+                    <div class="ca-muted">@module.ModuleType &middot; @module.Lessons.Count lessons</div>
+                </div>
+                <div>
+                    <a href="@Url.Action("Module", new { id = module.Id })" class="btn btn-outline-forest btn-sm">Open</a>
+                </div>
+            </div>
+        }
+    </div>
+}

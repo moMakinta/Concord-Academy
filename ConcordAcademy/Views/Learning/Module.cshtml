@@ -1,0 +1,91 @@
+@model ConcordAcademy.Models.CourseModule
+@{
+    ViewBag.Title = Model.Title;
+    var completedLessonIds = (System.Collections.Generic.List<int>)ViewBag.CompletedLessonIds;
+    var enrollmentId = (int)ViewBag.EnrollmentId;
+    var assessments = (System.Collections.Generic.List<ConcordAcademy.Models.Assessment>)ViewBag.Assessments;
+    var mySubmissions = (System.Collections.Generic.List<ConcordAcademy.Models.Submission>)ViewBag.MySubmissions;
+}
+
+<p><a href="@Url.Action("Index")">&larr; My Learning</a></p>
+
+<span class="ca-badge">@Model.ModuleType</span>
+<h1 style="color:var(--forest); margin-top:8px;">@Model.Order. @Model.Title</h1>
+<p class="ca-muted" style="max-width:66ch;">@Model.Description</p>
+
+<div class="row">
+    <div class="col-md-8">
+        @foreach (var lesson in Model.Lessons.OrderBy(l => l.Order))
+        {
+            var isDone = completedLessonIds.Contains(lesson.Id);
+            <div class="ca-card" id="lesson-@lesson.Id">
+                <h4>
+                    @lesson.Order. @lesson.Title
+                    @if (isDone)
+                    {
+                        <span class="ca-badge ca-badge-active" style="margin-left:8px;">Complete</span>
+                    }
+                </h4>
+                @if (lesson.DurationMinutes.HasValue)
+                {
+                    <p class="ca-muted">~@lesson.DurationMinutes minutes</p>
+                }
+                <p>@lesson.Content</p>
+                @if (!string.IsNullOrEmpty(lesson.ResourceUrl))
+                {
+                    <p><a href="@lesson.ResourceUrl" target="_blank" rel="noopener">Open resource &rarr;</a></p>
+                }
+
+                @if (!isDone)
+                {
+                    using (Html.BeginForm("CompleteLesson", "Learning", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="lessonId" value="@lesson.Id" />
+                        <input type="hidden" name="enrollmentId" value="@enrollmentId" />
+                        <button type="submit" class="btn btn-signal btn-sm">Mark as complete</button>
+                    }
+                }
+            </div>
+        }
+    </div>
+    <div class="col-md-4">
+        <div class="ca-card ca-lesson-nav">
+            <div class="ca-section-title">IN THIS MODULE</div>
+            @foreach (var lesson in Model.Lessons.OrderBy(l => l.Order))
+            {
+                var isDone = completedLessonIds.Contains(lesson.Id);
+                <a href="#lesson-@lesson.Id" class="@(isDone ? "done" : "")">@(isDone ? "✓ " : "") @lesson.Order. @lesson.Title</a>
+            }
+        </div>
+
+        @if (assessments.Any())
+        {
+            <div class="ca-card">
+                <div class="ca-section-title">ASSESSMENTS</div>
+                @foreach (var a in assessments)
+                {
+                    var sub = mySubmissions.SingleOrDefault(s => s.AssessmentId == a.Id);
+                    <div class="ca-list-row">
+                        <div>
+                            <a href="@Url.Action("Assessment", new { id = a.Id })">@a.Title</a>
+                            <div class="ca-muted">@a.AssessmentType</div>
+                        </div>
+                        @if (sub == null)
+                        {
+                            <span class="ca-badge">Not submitted</span>
+                        }
+                        else if (sub.Status == ConcordAcademy.Models.SubmissionStatus.Graded)
+                        {
+                            <span class="ca-badge ca-badge-active">@sub.Score / @a.MaxScore</span>
+                        }
+                        else
+                        {
+                            <span class="ca-badge ca-badge-scheduled">Submitted</span>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

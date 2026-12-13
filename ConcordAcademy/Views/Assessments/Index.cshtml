@@ -1,0 +1,43 @@
+@model IEnumerable<ConcordAcademy.Models.Assessment>
+@{
+    ViewBag.Title = "Assessments";
+    var submissionCounts = (System.Collections.Generic.Dictionary<int, int>)ViewBag.SubmissionCounts;
+    var ungradedCounts = (System.Collections.Generic.Dictionary<int, int>)ViewBag.UngradedCounts;
+}
+
+<div class="ca-section-title">STUDENT AFFAIRS</div>
+<h1 style="color:var(--forest);">Assessments</h1>
+
+<a href="@Url.Action("Create")" class="btn btn-signal">+ New assessment</a>
+
+@if (!Model.Any())
+{
+    <p class="ca-muted" style="margin-top:20px;">No assessments published yet.</p>
+}
+
+@foreach (var a in Model)
+{
+    var total = submissionCounts.ContainsKey(a.Id) ? submissionCounts[a.Id] : 0;
+    var ungraded = ungradedCounts.ContainsKey(a.Id) ? ungradedCounts[a.Id] : 0;
+
+    <div class="ca-list-row">
+        <div>
+            <strong>@a.Title</strong>
+            <div class="ca-muted">
+                @a.CourseModule.Qualification.Title &middot; @a.CourseModule.Title &middot; @a.AssessmentType
+                @if (a.DueDate.HasValue)
+                {
+                    @:&middot; due @a.DueDate.Value.ToString("d MMM yyyy")
+                }
+            </div>
+        </div>
+        <div style="text-align:right;">
+            <div class="ca-muted">@total submission(s)</div>
+            @if (ungraded > 0)
+            {
+                <span class="ca-badge ca-badge-scheduled">@ungraded to grade</span>
+            }
+            <div><a href="@Url.Action("Submissions", new { id = a.Id })">View submissions &rarr;</a></div>
+        </div>
+    </div>
+}

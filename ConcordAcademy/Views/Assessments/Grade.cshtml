@@ -1,0 +1,47 @@
+@model ConcordAcademy.Models.GradeSubmissionViewModel
+@{
+    var submission = (ConcordAcademy.Models.Submission)ViewBag.Submission;
+    ViewBag.Title = "Grade " + submission.Student.FullName;
+}
+
+<p><a href="@Url.Action("Submissions", new { id = submission.AssessmentId })">&larr; Submissions</a></p>
+
+<div class="ca-card" style="max-width:640px;">
+    <h2 style="color:var(--forest);">@submission.Student.FullName</h2>
+    <p class="ca-muted">@submission.Assessment.Title &middot; submitted @submission.SubmittedOn.ToString("d MMM yyyy")</p>
+
+    @if (!string.IsNullOrEmpty(submission.TextResponse))
+    {
+        <div class="ca-card">
+            <h4>Response</h4>
+            <p>@submission.TextResponse</p>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(submission.FilePath))
+    {
+        <p><a href="@Url.Content(submission.FilePath)" target="_blank" rel="noopener">View attached file &rarr;</a></p>
+    }
+
+    @using (Html.BeginForm("Grade", "Assessments", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.SubmissionId)
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="form-group">
+            <label>Score (out of @submission.Assessment.MaxScore)</label>
+            @Html.TextBoxFor(m => m.Score, new { @class = "form-control", type = "number" })
+            @Html.ValidationMessageFor(m => m.Score, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Feedback)
+            @Html.TextAreaFor(m => m.Feedback, new { @class = "form-control", style = "max-width:none;", rows = 4 })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Status)
+            @Html.EnumDropDownListFor(m => m.Status, new { @class = "form-control", style = "max-width:none;" })
+        </div>
+
+        <button type="submit" class="btn btn-signal">Save grade</button>
+    }
+</div>

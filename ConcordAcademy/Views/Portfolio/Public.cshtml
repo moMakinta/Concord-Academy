@@ -1,0 +1,70 @@
+@model IEnumerable<ConcordAcademy.Models.PortfolioItem>
+@{
+    var student = (ConcordAcademy.Models.ApplicationUser)ViewBag.Student;
+    var placements = (System.Collections.Generic.List<ConcordAcademy.Models.PlacementRecord>)ViewBag.Placements;
+    var enrollments = (System.Collections.Generic.List<ConcordAcademy.Models.Enrollment>)ViewBag.Enrollments;
+    ViewBag.Title = student.FullName + " - Portfolio";
+}
+
+<div class="ca-hero" style="margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); padding-top:36px; padding-bottom:36px;">
+    <div class="container">
+        <div class="eyebrow">STUDENT PORTFOLIO</div>
+        <h1>@student.FullName</h1>
+        <p class="lead">
+            @student.StudentNumber
+            @if (!string.IsNullOrEmpty(student.Cohort))
+            {
+                @:&middot; @student.Cohort cohort
+            }
+            &middot; Concord Hospitality Academy
+        </p>
+    </div>
+</div>
+
+@if (enrollments.Any())
+{
+    <h3 style="color:var(--forest);">Qualifications</h3>
+    foreach (var e in enrollments)
+    {
+        <span class="ca-badge ca-badge-@e.Status.ToString().ToLower()" style="margin-right:8px;">@e.Qualification.Title (@e.Status)</span>
+    }
+}
+
+<h3 style="color:var(--forest); margin-top:24px;">Coursework, certifications &amp; awards</h3>
+@if (!Model.Any())
+{
+    <p class="ca-muted">Nothing shared publicly yet.</p>
+}
+@foreach (var item in Model)
+{
+    <div class="ca-portfolio-item">
+        <span class="ca-badge">@item.Category</span>
+        <h4 style="margin-top:8px;">@item.Title</h4>
+        @if (!string.IsNullOrEmpty(item.IssuingOrganisation))
+        {
+            <p class="ca-muted">@item.IssuingOrganisation</p>
+        }
+        @if (item.DateAchieved.HasValue)
+        {
+            <p class="ca-muted">@item.DateAchieved.Value.ToString("d MMMM yyyy")</p>
+        }
+        <p>@item.Description</p>
+        @if (!string.IsNullOrEmpty(item.FilePath))
+        {
+            <p><a href="@Url.Content(item.FilePath)" target="_blank" rel="noopener">View attachment &rarr;</a></p>
+        }
+    </div>
+}
+
+@if (placements.Any())
+{
+    <h3 style="color:var(--forest); margin-top:24px;">Workplace Experiential Learning</h3>
+    foreach (var p in placements)
+    {
+        <div class="ca-portfolio-item">
+            <span class="ca-badge ca-badge-@p.Status.ToString().ToLower()">@p.Status</span>
+            <h4 style="margin-top:8px;">@p.RoleTitle &middot; @p.EmployerName</h4>
+            <p class="ca-muted">@p.Location &middot; @p.StartDate.ToString("MMM yyyy") &ndash; @(p.EndDate.HasValue ? p.EndDate.Value.ToString("MMM yyyy") : "ongoing")</p>
+        </div>
+    }
+}

@@ -1,0 +1,102 @@
+@model ConcordAcademy.Models.Application
+@{
+    ViewBag.Title = Model.FullNames + " " + Model.Surname;
+}
+
+<p><a href="@Url.Action("Index")">&larr; Applications</a></p>
+
+<span class="ca-badge @(Model.Status == ConcordAcademy.Models.ApplicationStatus.Accepted ? "ca-badge-active" : Model.Status == ConcordAcademy.Models.ApplicationStatus.Rejected ? "ca-badge-withdrawn" : "ca-badge-scheduled")">@Model.Status</span>
+<h1 style="color:var(--forest); margin-top:8px;">@Model.FullNames @Model.Surname</h1>
+<p class="ca-muted">Submitted @Model.SubmittedOn.ToString("d MMMM yyyy")</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="ca-card">
+            <h4>Personal information</h4>
+            <p><strong>ID / Passport:</strong> @Model.IdNumber @Model.PassportNumber</p>
+            <p><strong>Date of birth:</strong> @Model.DateOfBirth.ToString("d MMM yyyy")</p>
+            <p><strong>Email:</strong> @Model.Email</p>
+            <p><strong>Cellphone:</strong> @Model.CellphoneNumber &middot; <strong>WhatsApp:</strong> @Model.WhatsAppNumber</p>
+            <p><strong>Address:</strong> @Model.PhysicalAddress, @Model.City, @Model.Province</p>
+            <p><strong>Gender:</strong> @Model.Gender &middot; <strong>International:</strong> @(Model.IsInternational ? "Yes" : "No") &middot; <strong>Citizenship:</strong> @Model.CountryOfCitizenship</p>
+            <p><strong>Accommodation requested:</strong> @(Model.NeedsAccommodation ? "Yes" : "No")</p>
+            @if (!string.IsNullOrEmpty(Model.SocioEconomicStatus))
+            {
+                <p><strong>Socio-economic status:</strong> @Model.SocioEconomicStatus</p>
+            }
+            <p><strong>Student Hero loan interest:</strong> @(Model.InterestedInStudentHeroLoan ? "Yes" : "No")</p>
+        </div>
+
+        <div class="ca-card">
+            <h4>Next of kin</h4>
+            <p><strong>@Model.NextOfKinFullNames @Model.NextOfKinSurname</strong> (@Model.NextOfKinRelationship)</p>
+            <p>@Model.NextOfKinEmail &middot; @Model.NextOfKinCellphone</p>
+        </div>
+
+        <div class="ca-card">
+            <h4>Academic background</h4>
+            <p><strong>@Model.HighSchoolName</strong> &middot; @Model.HighestGradePassed (@Model.SchoolYearPassed)</p>
+            @if (!string.IsNullOrEmpty(Model.TertiaryInstitutionName))
+            {
+                <p>@Model.TertiaryInstitutionName</p>
+            }
+            <p><strong>Highest qualification:</strong> @Model.HighestQualification @(Model.TertiaryYearPassed.HasValue ? "(" + Model.TertiaryYearPassed + ")" : "")</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="ca-card">
+            <h4>Enrolment</h4>
+            <p><strong>Qualification:</strong> @Model.QualificationChoice</p>
+            <p><strong>Intake:</strong> @Model.EnrolFor @Model.EnrolmentYear</p>
+            <p><strong>Programme:</strong> @Model.LearningProgramme</p>
+            <p><strong>Tuition:</strong> @Model.Tuition</p>
+        </div>
+
+        <div class="ca-card">
+            <h4>Documents</h4>
+            <p><a href="@Url.Content(Model.CertifiedIdCopyPath)" target="_blank" rel="noopener">Certified ID copy</a></p>
+            <p><a href="@Url.Content(Model.CertifiedCertificatesPath)" target="_blank" rel="noopener">Certified certificates</a></p>
+            <p><a href="@Url.Content(Model.CvPath)" target="_blank" rel="noopener">CV</a></p>
+            <p><a href="@Url.Content(Model.MotivationalLetterPath)" target="_blank" rel="noopener">Motivational letter</a></p>
+            @if (!string.IsNullOrEmpty(Model.ProofOfPaymentPath))
+            {
+                <p><a href="@Url.Content(Model.ProofOfPaymentPath)" target="_blank" rel="noopener">Proof of payment</a></p>
+            }
+        </div>
+
+        <div class="ca-card">
+            <h4>Review</h4>
+            @using (Html.BeginForm("SetStatus", "Applications", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status" class="form-control" style="max-width:none;">
+                        @foreach (var status in System.Enum.GetNames(typeof(ConcordAcademy.Models.ApplicationStatus)))
+                        {
+                            if (status == Model.Status.ToString())
+                            {
+                                <option value="@status" selected="selected">@status</option>
+                            }
+                            else
+                            {
+                                <option value="@status">@status</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea name="reviewNotes" class="form-control" style="max-width:none;" rows="3">@Model.ReviewNotes</textarea>
+                </div>
+                <button type="submit" class="btn btn-signal btn-sm">Save</button>
+            }
+            @if (Model.ReviewedOn.HasValue)
+            {
+                <p class="ca-muted" style="margin-top:10px;">Last reviewed @Model.ReviewedOn.Value.ToString("d MMM yyyy")</p>
+            }
+        </div>
+    </div>
+</div>

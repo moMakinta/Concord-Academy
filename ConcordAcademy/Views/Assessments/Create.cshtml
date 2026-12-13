@@ -1,0 +1,52 @@
+@model ConcordAcademy.Models.AssessmentCreateViewModel
+@{
+    ViewBag.Title = "New assessment";
+    var modules = (System.Collections.Generic.List<ConcordAcademy.Models.CourseModule>)ViewBag.Modules;
+}
+
+<p><a href="@Url.Action("Index")">&larr; Assessments</a></p>
+
+<div class="ca-card" style="max-width:640px;">
+    <h2 style="color:var(--forest);">New assessment</h2>
+
+    @using (Html.BeginForm("Create", "Assessments", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.CourseModuleId)
+            <select name="CourseModuleId" class="form-control" style="max-width:none;">
+                @foreach (var m in modules)
+                {
+                    <option value="@m.Id">@m.Qualification.Title &mdash; @m.Title</option>
+                }
+            </select>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Title)
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", style = "max-width:none;" })
+            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.AssessmentType)
+            @Html.EnumDropDownListFor(m => m.AssessmentType, new { @class = "form-control", style = "max-width:none;" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Instructions)
+            @Html.TextAreaFor(m => m.Instructions, new { @class = "form-control", style = "max-width:none;", rows = 5 })
+            @Html.ValidationMessageFor(m => m.Instructions, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.DueDate)
+            @Html.TextBoxFor(m => m.DueDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.MaxScore)
+            @Html.TextBoxFor(m => m.MaxScore, new { @class = "form-control", type = "number" })
+            @Html.ValidationMessageFor(m => m.MaxScore, "", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-signal">Publish</button>
+    }
+</div>

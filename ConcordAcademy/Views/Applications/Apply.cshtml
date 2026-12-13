@@ -1,0 +1,296 @@
+@model ConcordAcademy.Models.ApplicationCreateViewModel
+@{
+    ViewBag.Title = "Apply for Enrolment";
+}
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="@Url.Action("Admissions", "Site")">Admissions</a> <span class="sep">/</span> Application for enrolment</p>
+    <h1>Student enrolment application form.</h1>
+    <p class="lede">Welcome to our enrolment portal. Complete every section carefully and accurately to secure your application review.</p>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <div class="formwrap">
+      <div class="sec-head">
+        <p class="eyebrow">Before you start</p>
+        <h2>Four things to have ready.</h2>
+      </div>
+      <ul class="ticks" style="margin-bottom:34px">
+        <li>Your <strong>ID document or passport</strong>, school and tertiary certificates, CV and motivational letter, scanned or photographed.</li>
+        <li>Proof of your application fee payment, if you are self-funding.</li>
+        <li>An <strong>email address you actually check</strong> &mdash; the outcome is sent there about two weeks after the closing date.</li>
+        <li>About twenty minutes. The form cannot be saved part-way, so set the time aside.</li>
+      </ul>
+      <div class="callout" style="margin-bottom:clamp(36px,4.5vw,52px)">
+        <h4>Confidentiality</h4>
+        <p>Everything you provide is kept strictly confidential and used solely for admission and registration purposes. For technical assistance email <a href="mailto:applications@concordacademy.co.za">applications@concordacademy.co.za</a>, or <a href="mailto:info@concordacademy.co.za">info@concordacademy.co.za</a> for general information.</p>
+      </div>
+
+      @if (!ViewData.ModelState.IsValid)
+      {
+          <div class="formmsg bad">
+              <strong>Your application was not submitted.</strong>
+              @Html.ValidationSummary(true, null, new { }, "ul")
+          </div>
+      }
+
+      @using (Html.BeginForm("Apply", "Applications", FormMethod.Post, new { enctype = "multipart/form-data" }))
+      {
+          @Html.AntiForgeryToken()
+
+          <fieldset class="fsec">
+            <legend><span class="fsec-head"><span class="fsec-num">01</span><h2>Student personal information</h2></span></legend>
+            <p class="fsec-note">Everything in this section refers to you, the prospective student. Please complete it in full and check your spelling &mdash; we use these details to contact you.</p>
+            <div class="fgrid">
+              <div class="field">
+                @Html.LabelFor(m => m.FullNames)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.FullNames)
+                <p class="hint">Your first names, as they appear on your ID or passport.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.Surname)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.Surname)
+                <p class="hint">Your last name.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.IdNumber)
+                @Html.TextBoxFor(m => m.IdNumber)
+                <p class="hint">Your South African identity number. Leave blank if you are applying on a passport.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.PassportNumber)
+                @Html.TextBoxFor(m => m.PassportNumber)
+                <p class="hint">For international applicants.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.DateOfBirth)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}", new { type = "date" })
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.Email)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.Email, new { type = "email" })
+                <p class="hint">We send the outcome of your application here, so use an address you check.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.CellphoneNumber)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.CellphoneNumber, new { type = "tel" })
+                <p class="hint">Your primary contact number.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.WhatsAppNumber)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.WhatsAppNumber, new { type = "tel" })
+                <p class="hint">If it is the same as your cellphone number, enter it again.</p>
+              </div>
+              <div class="field wide">
+                @Html.LabelFor(m => m.PhysicalAddress)<span class="req">*</span>
+                @Html.TextAreaFor(m => m.PhysicalAddress, new { rows = 3 })
+                <p class="hint">Street address where you currently live.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.City)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.City)
+                <p class="hint">The nearest city or town to where you live.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.Province)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.Province, new SelectList(new[] { "Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "Northern Cape", "North West", "Western Cape" }), "Please choose...")
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.Gender)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.Gender, new SelectList(new[] { "Female", "Male" }), "Please choose...")
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.IsInternational)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.IsInternational, new SelectList(new[] { new { Value = "false", Text = "No" }, new { Value = "true", Text = "Yes" } }, "Value", "Text"), "Please choose...")
+                <p class="hint">If yes, a study permit must be provided.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.CountryOfCitizenship)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.CountryOfCitizenship)
+                <p class="hint">Your country of origin.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.SocioEconomicStatus)
+                @Html.DropDownListFor(m => m.SocioEconomicStatus, new SelectList(new[] { "Employed", "Unemployed" }), "Please choose...")
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.NeedsAccommodation)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.NeedsAccommodation, new SelectList(new[] { new { Value = "false", Text = "No" }, new { Value = "true", Text = "Yes" } }, "Value", "Text"), "Please choose...")
+                <p class="hint">Accommodation and meals are charged monthly and are separate from your tuition fee.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.InterestedInStudentHeroLoan)
+                @Html.DropDownListFor(m => m.InterestedInStudentHeroLoan, new SelectList(new[] { new { Value = "false", Text = "No" }, new { Value = "true", Text = "Yes" } }, "Value", "Text"), "Please choose...")
+                <p class="hint">Select yes if you would like our partner Student Hero to contact you about financing your studies.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.ApplicationReferenceNumber)
+                @Html.TextBoxFor(m => m.ApplicationReferenceNumber)
+                <p class="hint">Only if the academy has already given you one. Leave blank otherwise.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fsec">
+            <legend><span class="fsec-head"><span class="fsec-num">02</span><h2>Next of kin information</h2></span></legend>
+            <p class="fsec-note">The person we should contact about you if we cannot reach you directly.</p>
+            <div class="fgrid">
+              <div class="field">
+                @Html.LabelFor(m => m.NextOfKinFullNames)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.NextOfKinFullNames)
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.NextOfKinSurname)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.NextOfKinSurname)
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.NextOfKinRelationship)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.NextOfKinRelationship, new { placeholder = "e.g. mother, father, guardian, spouse" })
+                <p class="hint">For example: mother, father, guardian, spouse.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.NextOfKinEmail)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.NextOfKinEmail, new { type = "email" })
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.NextOfKinCellphone)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.NextOfKinCellphone, new { type = "tel" })
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fsec">
+            <legend><span class="fsec-head"><span class="fsec-num">03</span><h2>Academic background</h2></span></legend>
+            <p class="fsec-note">Your schooling and any studies after school. Minimum entry is a Grade 9 certificate or higher.</p>
+            <div class="fgrid">
+              <div class="field wide">
+                @Html.LabelFor(m => m.HighSchoolName)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.HighSchoolName)
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.HighestGradePassed)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.HighestGradePassed, new SelectList(new[] { "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12" }), "Please choose...")
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.SchoolYearPassed)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.SchoolYearPassed)
+                <p class="hint">The year you completed that grade.</p>
+              </div>
+              <div class="field wide">
+                @Html.LabelFor(m => m.TertiaryInstitutionName)
+                @Html.TextBoxFor(m => m.TertiaryInstitutionName)
+                <p class="hint">The last college or university you attended, if any.</p>
+              </div>
+              <div class="field wide">
+                @Html.LabelFor(m => m.HighestQualification)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.HighestQualification, new SelectList(new[] { "Below National Senior Certificate (Matric)", "National Senior Certificate (Matric)", "Higher Certificate / Advanced National Vocational", "National Diploma / Advanced Certificate", "Bachelor's Degree / Advanced Diploma", "Honour's Degree / Postgraduate Diploma", "Master's Degree", "Doctoral Degree (PhD)" }), "Please choose...")
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.TertiaryYearPassed)
+                @Html.TextBoxFor(m => m.TertiaryYearPassed)
+                <p class="hint">The year you completed your highest qualification.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fsec">
+            <legend><span class="fsec-head"><span class="fsec-num">04</span><h2>Enrolment information</h2></span></legend>
+            <p class="fsec-note">What you want to study, when you want to start, and who is paying.</p>
+            <div class="fgrid">
+              <div class="field wide">
+                @Html.LabelFor(m => m.QualificationChoice)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.QualificationChoice, new SelectList(new[] {
+                    "Occupational Certificate: Chef", "Occupational Certificate: Cook", "Occupational Certificate: Food handler",
+                    "Intermediate Occupational Certificate: Baking and Confectionery Operator",
+                    "Intermediate Occupational Certificate: Food and Beverage Packaging Operator",
+                    "Intermediate Occupational Certificate: Food and Beverage Process Machine Operator",
+                    "Level 2 Award in Barista Skills", "Level 2 Certificate in Kitchen Assistant",
+                    "Level 2 Certificate in Hospitality and Catering Principles (Food and Beverage Service)",
+                    "Level 2 Diploma for Professional Cooks", "Level 2 Diploma in Hospitality (Food and Beverage Service)",
+                    "Level 2 International Award in Food Safety", "Level 2 International Award in HACCP for Catering",
+                    "Level 2 International Award in Health and Safety in the Workplace",
+                    "Level 3 Diploma for Professional Chefs", "Level 3 Diploma for Patisserie, Confectionery and Baking"
+                }), "Please choose...")
+                <p class="hint">All sixteen qualifications below are accredited and recognised locally and internationally.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.EnrolFor)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.EnrolFor, new SelectList(new[] { "January intake", "July intake" }), "Please choose...")
+                <p class="hint">There are two application windows each academic year.</p>
+              </div>
+              <div class="field">
+                @Html.LabelFor(m => m.EnrolmentYear)<span class="req">*</span>
+                @Html.TextBoxFor(m => m.EnrolmentYear, new { placeholder = "2027" })
+                <p class="hint">The academic year you intend to start, for example 2027.</p>
+              </div>
+              <div class="field wide">
+                @Html.LabelFor(m => m.LearningProgramme)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.LearningProgramme, new SelectList(new[] { "Self-funding", "Learnership", "Artisanship", "Internship", "Skills programme", "Bursary & Sponsored" }), "Please choose...")
+                <p class="hint">The nature of the programme you are applying for.</p>
+              </div>
+              <div class="field wide">
+                @Html.LabelFor(m => m.Tuition)<span class="req">*</span>
+                @Html.DropDownListFor(m => m.Tuition, new SelectList(new[] { "Self-funding", "Sector Education and Training Authority (SETA funded)", "Sponsored" }), "Please choose...")
+                <p class="hint">Who is responsible for your tuition, accommodation and meals for the duration of the programme.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fsec">
+            <legend><span class="fsec-head"><span class="fsec-num">05</span><h2>Required documents</h2></span></legend>
+            <p class="fsec-note">Accepted formats: PDF, JPG, PNG, DOC or DOCX. Maximum 5 MB per file.</p>
+            <div class="fgrid">
+              <div class="field wide">
+                <label for="CertifiedIdCopy">Certified ID copy <span class="req">*</span></label>
+                <input type="file" id="CertifiedIdCopy" name="CertifiedIdCopy" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <p class="hint">Confirms your legal identity. International applicants: upload your passport and study permit.</p>
+                @Html.ValidationMessageFor(m => m.CertifiedIdCopy)
+              </div>
+              <div class="field wide">
+                <label for="CertifiedCertificates">Certified certificates <span class="req">*</span></label>
+                <input type="file" id="CertifiedCertificates" name="CertifiedCertificates" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <p class="hint">Your school and any tertiary certificates, as proof of what you have already passed.</p>
+                @Html.ValidationMessageFor(m => m.CertifiedCertificates)
+              </div>
+              <div class="field wide">
+                <label for="Cv">Curriculum vitae <span class="req">*</span></label>
+                <input type="file" id="Cv" name="Cv" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <p class="hint">A record of your education and any work experience, supporting this application.</p>
+                @Html.ValidationMessageFor(m => m.Cv)
+              </div>
+              <div class="field wide">
+                <label for="MotivationalLetter">Motivational letter <span class="req">*</span></label>
+                <input type="file" id="MotivationalLetter" name="MotivationalLetter" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <p class="hint">Tell us about the real experience that sparked your interest, name the qualification and programme you are applying for, and set out your short- and long-term career plans.</p>
+                @Html.ValidationMessageFor(m => m.MotivationalLetter)
+              </div>
+              <div class="field wide">
+                <label for="ProofOfPayment">Proof of application fee payment</label>
+                <input type="file" id="ProofOfPayment" name="ProofOfPayment" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <p class="hint">Self-funding applicants only. Use your name and surname as the payment reference.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fsec">
+            <legend><span class="fsec-head"><span class="fsec-num">06</span><h2>POPI Act consent</h2></span></legend>
+            <p class="fsec-note">Read the consent below and tick the box to submit your application.</p>
+            <div class="popia">I, the undersigned, hereby give my voluntary, specific and informed consent that Concord Hospitality Academy (the Supplier) may process my personal information (both terms as defined in the Protection of Personal Information Act, Act 4 of 2013, &lsquo;the POPI Act&rsquo;), which processing includes, amongst others, the collecting, storing and dissemination of my personal information as defined in the POPI Act; and may share my personal information with third parties that provide services and products ancillary to the academic services I have obtained from the Supplier. I further warrant that such information is accurate, relevant, up to date and complete. I may at any time, in writing, amend my personal information or request the Supplier to delete my personal information, and the Supplier may provide evidence that the information has been deleted. This consent remains in full force until withdrawn in writing.</div>
+            <div class="consent">
+              @Html.CheckBoxFor(m => m.PopiConsent, new { id = "f_popia" })
+              <label for="f_popia">I have read the above and consent to Concord Hospitality Academy processing my personal information. Please submit my application for enrolment.</label>
+            </div>
+            @Html.ValidationMessageFor(m => m.PopiConsent)
+          </fieldset>
+
+          <div class="fsubmit">
+            <button type="submit" class="btn btn-signal">Submit my application</button>
+            <p class="note">You will see a confirmation page and receive an email receipt. If you do not, email applications@concordacademy.co.za.</p>
+          </div>
+      }
+    </div>
+  </div>
+</div>

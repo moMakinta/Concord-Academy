@@ -1,0 +1,19 @@
+@model ConcordAcademy.Models.Application
+@{
+    ViewBag.Title = "Application Submitted";
+}
+
+<div class="ca-card" style="max-width:600px; margin:0 auto; text-align:center;">
+    <span class="ca-badge ca-badge-active">Submitted</span>
+    <h1 style="color:var(--forest); margin-top:12px;">Thank you, @Model.FullNames.</h1>
+    <p>
+        Your application for the <strong>@Model.QualificationChoice</strong> qualification
+        (@Model.EnrolFor, @Model.EnrolmentYear) has been received.
+    </p>
+    <p class="ca-muted">
+        You will see the outcome of your application by email at <strong>@Model.Email</strong>
+        about two weeks after the closing date. If you don't hear from us, email
+        <a href="mailto:applications@concordacademy.co.za">applications@concordacademy.co.za</a>.
+    </p>
+    <p><a href="@Url.Action("Index", "Home")" class="btn btn-outline-forest">Back to the home page</a></p>
+</div>

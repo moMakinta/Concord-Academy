@@ -1,0 +1,59 @@
+@model ConcordAcademy.Models.Qualification
+@{
+    ViewBag.Title = Model.Title;
+}
+
+<span class="ca-badge @(Model.AwardingBody == ConcordAcademy.Models.AwardingBody.QCTO ? "ca-badge-qcto" : "ca-badge-highfield")">@Model.AwardingBody &middot; @Model.QualificationLevel</span>
+<h1 style="color:var(--forest); margin-top:10px;">@Model.Title</h1>
+<p style="max-width:66ch;">@Model.Summary</p>
+
+<div class="row" style="margin: 20px 0;">
+    @if (Model.SaqaId != null)
+    {
+        <div class="col-6 col-md-3"><div class="ca-muted">SAQA ID</div><strong>@Model.SaqaId</strong></div>
+    }
+    @if (Model.Credits.HasValue)
+    {
+        <div class="col-6 col-md-3"><div class="ca-muted">Credits</div><strong>@Model.Credits</strong></div>
+    }
+    @if (Model.DurationMonths.HasValue)
+    {
+        <div class="col-6 col-md-3"><div class="ca-muted">Duration</div><strong>@Model.DurationMonths months</strong></div>
+    }
+</div>
+
+@if (Model.Modules.Any())
+{
+    <div class="ca-section-title">CURRICULUM</div>
+    <h3 style="color:var(--forest);">Modules</h3>
+
+    foreach (var module in Model.Modules.OrderBy(m => m.Order))
+    {
+        <div class="ca-card">
+            <span class="ca-badge">@module.ModuleType</span>
+            <h4 style="margin-top:8px;">@module.Order. @module.Title</h4>
+            <p class="ca-muted">@module.Description</p>
+            <ul class="ca-muted">
+                @foreach (var lesson in module.Lessons.OrderBy(l => l.Order))
+                {
+                    <li>@lesson.Title @(lesson.DurationMinutes.HasValue ? "(" + lesson.DurationMinutes + " min)" : "")</li>
+                }
+            </ul>
+        </div>
+    }
+}
+else
+{
+    <p class="ca-muted">Full lesson-by-lesson curriculum for this qualification is being added to the portal.</p>
+}
+
+@if (!User.Identity.IsAuthenticated)
+{
+    <div class="ca-card" style="background:var(--brass-wash); border-color:var(--brass-2);">
+        <h4>Interested in this qualification?</h4>
+        <p>Applications for 2027 are open on the main academy site.</p>
+        <a href="https://concordacademy.co.za/applications/apply/" class="btn btn-signal">Apply for 2027</a>
+    </div>
+}
+
+<p><a href="@Url.Action("Index")">&larr; All qualifications</a></p>

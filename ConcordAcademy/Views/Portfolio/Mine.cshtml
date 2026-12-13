@@ -1,0 +1,82 @@
+@model IEnumerable<ConcordAcademy.Models.PortfolioItem>
+@{
+    ViewBag.Title = "My Portfolio";
+    var placements = (System.Collections.Generic.List<ConcordAcademy.Models.PlacementRecord>)ViewBag.Placements;
+    var studentNumber = (string)ViewBag.StudentNumber;
+}
+
+<div class="ca-section-title">MY PORTFOLIO</div>
+<h1 style="color:var(--forest);">My Portfolio</h1>
+<p class="ca-muted">Coursework, certifications and placements you can show an employer.</p>
+
+<a href="@Url.Action("Add")" class="btn btn-signal">Add to my portfolio</a>
+
+<h3 style="color:var(--forest); margin-top:28px;">Coursework, certifications &amp; awards</h3>
+@if (!Model.Any())
+{
+    <p class="ca-muted">Nothing added yet.</p>
+}
+@foreach (var item in Model)
+{
+    <div class="ca-portfolio-item">
+        <span class="ca-badge">@item.Category</span>
+        @if (!item.IsPublic)
+        {
+            <span class="ca-badge">Private</span>
+        }
+        @if (item.AddedByStaff)
+        {
+            <span class="ca-badge ca-badge-qcto">Issued by Student Affairs</span>
+        }
+        <h4 style="margin-top:8px;">@item.Title</h4>
+        @if (!string.IsNullOrEmpty(item.IssuingOrganisation))
+        {
+            <p class="ca-muted">@item.IssuingOrganisation</p>
+        }
+        @if (item.DateAchieved.HasValue)
+        {
+            <p class="ca-muted">@item.DateAchieved.Value.ToString("d MMMM yyyy")</p>
+        }
+        <p>@item.Description</p>
+        @if (!string.IsNullOrEmpty(item.FilePath))
+        {
+            <p><a href="@Url.Content(item.FilePath)" target="_blank" rel="noopener">View attachment &rarr;</a></p>
+        }
+        @if (!item.AddedByStaff)
+        {
+            using (Html.BeginForm("Delete", "Portfolio", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@item.Id" />
+                <button type="submit" class="btn btn-outline-forest btn-sm" onclick="return confirm('Remove this item?');">Remove</button>
+            }
+        }
+    </div>
+}
+
+<h3 style="color:var(--forest); margin-top:28px;">Placements</h3>
+@if (!placements.Any())
+{
+    <p class="ca-muted">No placements recorded yet.</p>
+}
+@foreach (var p in placements)
+{
+    <div class="ca-portfolio-item">
+        <span class="ca-badge ca-badge-@p.Status.ToString().ToLower()">@p.Status</span>
+        <h4 style="margin-top:8px;">@p.RoleTitle &middot; @p.EmployerName</h4>
+        <p class="ca-muted">@p.Location &middot; @p.StartDate.ToString("MMM yyyy") &ndash; @(p.EndDate.HasValue ? p.EndDate.Value.ToString("MMM yyyy") : "ongoing")</p>
+        @if (!string.IsNullOrEmpty(p.Notes))
+        {
+            <p>@p.Notes</p>
+        }
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(studentNumber))
+{
+    <div class="ca-card" style="margin-top:28px;">
+        <h4>Share your portfolio</h4>
+        <p class="ca-muted">Anything marked public above is visible on your shareable link, which you can send to an employer.</p>
+        <p><a href="@Url.Action("Public", "Portfolio", new { studentNumber = studentNumber })">@Url.Action("Public", "Portfolio", new { studentNumber = studentNumber }, Request.Url.Scheme)</a></p>
+    </div>
+}

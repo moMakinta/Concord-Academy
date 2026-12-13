@@ -1,0 +1,22 @@
+# Claude Code / dev tooling
+.claude/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+[Bb]in/
+[Oo]bj/
+packages/
+
+# Local database files (created automatically by EF migrations on first run)
+ConcordAcademy/App_Data/*.mdf
+ConcordAcademy/App_Data/*.ldf
+
+# Uploaded files (student documents, application attachments)
+ConcordAcademy/Uploads/
+
+# Credentials — never commit the Google service account key
+ConcordAcademy/App_Data/google-service-account.json

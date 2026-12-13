@@ -1,0 +1,49 @@
+@model ConcordAcademy.Models.PortfolioItemCreateViewModel
+@{
+    ViewBag.Title = "Add to my portfolio";
+}
+
+<p><a href="@Url.Action("Mine")">&larr; My Portfolio</a></p>
+
+<div class="ca-card" style="max-width:640px;">
+    <h2 style="color:var(--forest);">Add to my portfolio</h2>
+
+    @using (Html.BeginForm("Add", "Portfolio", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Category)
+            @Html.EnumDropDownListFor(m => m.Category, new { @class = "form-control", style = "max-width:none;" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Title)
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", style = "max-width:none;" })
+            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Description)
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", style = "max-width:none;", rows = 4 })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.IssuingOrganisation)
+            @Html.TextBoxFor(m => m.IssuingOrganisation, new { @class = "form-control", style = "max-width:none;" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.DateAchieved)
+            @Html.TextBoxFor(m => m.DateAchieved, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Attachment)
+            <input type="file" name="Attachment" class="form-control" style="max-width:none;" accept=".jpg,.jpeg,.png,.pdf" />
+            @Html.ValidationMessageFor(m => m.Attachment, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-check" style="margin-bottom:16px;">
+            @Html.CheckBoxFor(m => m.IsPublic)
+            @Html.LabelFor(m => m.IsPublic)
+        </div>
+
+        <button type="submit" class="btn btn-signal">Add</button>
+    }
+</div>

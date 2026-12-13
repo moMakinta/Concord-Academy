@@ -1,0 +1,87 @@
+@{
+    ViewBag.Title = "Admissions";
+}
+
+<section class="page" id="p-admissions" aria-labelledby="h-adm">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Admissions</p>
+      <h1 id="h-adm">Application for enrolment.</h1>
+      <p class="lede">Applications to study at Concord Hospitality Academy open in January 2027 and July 2027, for both self-funding and funded students, for the 2027 academic year.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">Admission requirements</p>
+          <h2>Who we can admit.</h2>
+        </div>
+        <p class="prose" style="margin-bottom:24px">All prospective students &mdash; including undergraduates, South African and international applicants &mdash; must apply using the application form. The prospective student must be:</p>
+        <ul class="ticks">
+          <li><strong style="color:var(--ink)">17 years or older</strong></li>
+          <li>Passionate about the hospitality industry</li>
+          <li>Able to write, read and speak English fluently</li>
+          <li>In possession of a Grade 9 certificate or higher, or</li>
+          <li>Holding a study permit, for international students</li>
+        </ul>
+
+        <h3 style="margin-top:44px">An application is complete when</h3>
+        <ol class="steps" style="margin-top:20px">
+          <li><span><strong>The application form is completed</strong>Submitted in full, with every field answered.</span></li>
+          <li><span><strong>The application fee is paid</strong>And proof of payment submitted with your name and surname as the reference.</span></li>
+          <li><span><strong>Supporting documents are submitted</strong>Certificates, identity documents and &mdash; for international students &mdash; your study permit.</span></li>
+        </ol>
+      </div>
+
+      <div>
+        <div class="callout" style="margin-bottom:18px">
+          <h4>Academic intake</h4>
+          <p>January and July, every year.</p>
+        </div>
+        <h3 style="margin-top:32px;margin-bottom:18px">Application fees</h3>
+        <dl class="facts">
+          <div><dt>South African students</dt><dd><span class="mono">R200.00</span> &mdash; non-refundable</dd></div>
+          <div><dt>International students</dt><dd><span class="mono">R250.00</span> &mdash; non-refundable</dd></div>
+          <div><dt>Late applications</dt><dd><span class="mono">R300.00</span> &mdash; all students</dd></div>
+          <div><dt>Proof of payment to</dt><dd><a href="mailto:applications@concordacademy.co.za">applications@concordacademy.co.za</a></dd></div>
+        </dl>
+        <p class="prose" style="margin-top:16px;font-size:.9rem">Use your name and surname as the payment reference.</p>
+        <a class="btn btn-signal" style="margin-top:26px" href="@Url.Action("Apply", "Applications")">Open the application form</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band band-tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Admissions</p>
+        <h2>Everything you need before you start.</h2>
+      </div>
+      <div class="subnav">
+        <a href="@Url.Action("Apply", "Applications")">
+          <span class="t">Apply for enrolment</span>
+          <span class="d">The online application form. Apply for your qualification and for campus accommodation in one place.</span>
+          <span class="go">Start the form &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Tuition and funding</p>
+        <h2>Paying for your studies.</h2>
+      </div>
+      <dl class="facts" style="max-width:820px">
+        <div><dt>Tuition fees</dt><dd>Information on tuition and other fees due for 2027 is available on request &mdash; email <a href="mailto:info@concordacademy.co.za">info@concordacademy.co.za</a>.</dd></div>
+        <div><dt>If you have a funder</dt><dd>Ask them to send a promissory note (letter) to the academy before registration or on the day of registration, and send us their details at <a href="mailto:applications@concordacademy.co.za">applications@concordacademy.co.za</a>.</dd></div>
+        <div><dt>If you are self-funding</dt><dd>Send proof of payment at least <strong>four working days</strong> before registration to <a href="mailto:applications@concordacademy.co.za">applications@concordacademy.co.za</a>.</dd></div>
+        <div><dt>Student loans</dt><dd>We work with certified student loan providers &mdash; ask us for an introduction.</dd></div>
+        <div><dt>Bursaries</dt><dd>Bursary funding donated to the academy can cover uniform, study material, practicals, lectures, accommodation and tuition. See <a href="@Url.Action("Donations", "Site")">Donations</a>.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

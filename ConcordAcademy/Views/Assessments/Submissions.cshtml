@@ -1,0 +1,41 @@
+@model IEnumerable<ConcordAcademy.Models.Submission>
+@{
+    var assessment = (ConcordAcademy.Models.Assessment)ViewBag.Assessment;
+    ViewBag.Title = assessment.Title + " - submissions";
+}
+
+<p><a href="@Url.Action("Index")">&larr; Assessments</a></p>
+
+<div class="ca-section-title">@assessment.CourseModule.Qualification.Title &middot; @assessment.CourseModule.Title</div>
+<h1 style="color:var(--forest);">@assessment.Title</h1>
+<p class="ca-muted">@assessment.AssessmentType &middot; out of @assessment.MaxScore</p>
+
+@if (!Model.Any())
+{
+    <p class="ca-muted">No submissions yet.</p>
+}
+
+@foreach (var s in Model)
+{
+    <div class="ca-list-row">
+        <div>
+            <strong>@s.Student.FullName</strong>
+            <div class="ca-muted">@s.Student.StudentNumber &middot; submitted @s.SubmittedOn.ToString("d MMM yyyy")</div>
+            @if (!string.IsNullOrEmpty(s.FilePath))
+            {
+                <div><a href="@Url.Content(s.FilePath)" target="_blank" rel="noopener">View attachment</a></div>
+            }
+        </div>
+        <div style="text-align:right;">
+            @if (s.Status == ConcordAcademy.Models.SubmissionStatus.Graded)
+            {
+                <span class="ca-badge ca-badge-active">@s.Score / @assessment.MaxScore</span>
+            }
+            else
+            {
+                <span class="ca-badge ca-badge-scheduled">@s.Status</span>
+            }
+            <div><a href="@Url.Action("Grade", new { id = s.Id })" class="btn btn-outline-forest btn-sm">@(s.Status == ConcordAcademy.Models.SubmissionStatus.Graded ? "Edit grade" : "Grade")</a></div>
+        </div>
+    </div>
+}
